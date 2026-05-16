@@ -1,41 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerPath AI — Automatic Career Suggesting Website
 
-## Getting Started
+AI-powered career guidance with a **separate frontend and backend**.
 
-First, run the development server:
+## Project structure
+
+```
+Automatic Career Suggesting website/
+├── backend/                 Express API (MongoDB + Gemini)
+│   └── src/
+│       ├── index.ts         Server entry
+│       ├── routes/          REST endpoints
+│       ├── lib/             DB, Gemini, mappers
+│       ├── models/          Mongoose schemas
+│       └── types/           Shared TypeScript types
+├── frontend/                Next.js UI
+│   └── src/
+│       ├── app/             Pages (home, assessment, results)
+│       ├── components/      React components
+│       ├── lib/api.ts       HTTP client → backend
+│       └── types/           Frontend types
+├── package.json             Root scripts (run both apps)
+└── README.md
+```
+
+There is **one backend** and **one frontend** — no duplicate app folders.
+
+## Prerequisites
+
+- Node.js 18+
+- MongoDB (local or [Atlas](https://www.mongodb.com/atlas))
+- [Gemini API key](https://aistudio.google.com/apikey)
+
+## Setup
+
+### 1. Install dependencies
+
+```bash
+npm run install:all
+```
+
+Or per folder:
+
+```bash
+cd backend && npm install
+cd ../frontend && npm install
+```
+
+### 2. Backend environment
+
+Copy `backend/.env.example` to `backend/.env`:
+
+```env
+PORT=4000
+FRONTEND_URL=http://localhost:3000
+MONGODB_URI=mongodb://127.0.0.1:27017/career-suggester
+GEMINI_API_KEY=your_gemini_api_key_here
+GEMINI_MODEL=gemini-2.0-flash
+```
+
+### 3. Frontend environment
+
+Copy `frontend/.env.example` to `frontend/.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
+
+### 4. Run both servers
+
+From the project root:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Frontend:** http://localhost:3000  
+- **Backend API:** http://localhost:4000  
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Or separately:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev:backend
+npm run dev:frontend
+```
 
-## Learn More
+## API (backend)
 
-To learn more about Next.js, take a look at the following resources:
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/health` | Health check |
+| POST | `/api/sessions` | Start assessment |
+| GET | `/api/sessions/:id` | Get session |
+| POST | `/api/chat` | Submit answer |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-
-To start the installation first enter the following commands:
-npx create-next-app@latest career-suggester --typescript --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm --no-turbopack
+| Folder | Stack |
+|--------|--------|
+| `backend/` | Express, TypeScript, Mongoose, Gemini, MongoDB |
+| `frontend/` | Next.js 16, React 19, Tailwind CSS |
